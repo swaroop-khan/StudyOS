@@ -7,7 +7,7 @@
 - **Course:** Portfolio Building
 
 ## 👥 Team members
-
+- [Swaroop Khan](https://github.com/swaroop-khan) (`swaroop-khan`)
 - [Vivan Srujan](https://github.com/Vivan-Srujan) (`Vivan-Srujan`)
 - [Venkat Sandeep](https://github.com/Venkat-Sandeep32) (`Venkat-Sandeep32`)
 - [Suman Das](https://github.com/sumandammm-rgb) (`sumandammm-rgb`)
