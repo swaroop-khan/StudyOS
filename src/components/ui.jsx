@@ -1,0 +1,11 @@
+import React from 'react';
+import { LoaderCircle, Sparkles, AlertCircle, ArrowRight, Check } from 'lucide-react';
+export const Card = ({children,className=''}) => <section className={`card ${className}`}>{children}</section>;
+export const Heading = ({eyebrow,title,description,icon:Icon=Sparkles}) => <div className="page-heading"><div className="heading-icon"><Icon size={19}/></div><div><div className="eyebrow">{eyebrow}</div><h1>{title}</h1><p>{description}</p></div></div>;
+export const Button = ({children,onClick,disabled,variant='primary',...props}) => <button className={`button ${variant}`} onClick={onClick} disabled={disabled} {...props}>{children}</button>;
+export const Spinner = () => <div className="loading"><LoaderCircle className="spin" size={19}/> Thinking through your study session…</div>;
+export const ErrorBanner = ({message}) => message ? <div className="error-banner"><AlertCircle size={16}/>{message}</div> : null;
+export const EmptyState = ({title='Ready when you are',text='Add a topic and run your first session to see your results here.'}) => <div className="empty-state"><div className="empty-icon"><Sparkles size={18}/></div><h3>{title}</h3><p>{text}</p></div>;
+export const Chip = ({children}) => <span className="chip">{children}</span>;
+export const Complete = () => <span className="complete"><Check size={13}/> Done</span>;
+export const Arrow = () => <ArrowRight className="step-arrow" size={17}/>;
