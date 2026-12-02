@@ -11,6 +11,7 @@
 - [Vivan Srujan](https://github.com/Vivan-Srujan) (`Vivan-Srujan`)
 - [Venkat Sandeep](https://github.com/Venkat-Sandeep32) (`Venkat-Sandeep32`)
 - [Suman Das](https://github.com/sumandammm-rgb) (`sumandammm-rgb`)
+- [juztamm-sudo](https://github.com/juztamm-sudo) (`juztamm-sudo`)
 
 ## ✨ Features
 
