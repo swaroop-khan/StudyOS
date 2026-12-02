@@ -1,0 +1,50 @@
+:root{font-family:'Inter',sans-serif;background:#f5f7ff}
+body{min-width:320px;background:#f5f7ff}
+.brand span{font-size:10px}
+.nav-item{font-size:12px}
+.side-caption{font-size:10px}
+.key-label{font-size:11px}
+.demo-title{font-size:11px}
+.breadcrumb{font-size:12px}
+.date-line{font-size:10px}
+.page-heading h1{font-size:20px}
+.page-heading p{font-size:13px}
+.field-label,.inline-label{font-size:10px}
+.text-input{font-size:13px}
+.button{font-size:12px}
+.choice,.text-chip{font-size:11px}
+.result-card p{font-size:12px}
+.result-title h3{font-size:13px}
+.code-block{font-size:12px}
+.flow-node p{font-size:11px}
+.empty-state h3{font-size:14px}
+.empty-state p{font-size:12px}
+.notes-input,.summary-text{font-size:12px}
+.question-card>h3{font-size:14px}
+.option{font-size:11px}
+.subject-row input,.subject-row select{font-size:12px}
+.session>b{font-size:11px}
+.session>p{font-size:10px}
+.day-header h3{font-size:12px}
+.diagnosis-card h3{font-size:16px}
+.diagnosis-card>p{font-size:11px}
+.action-step p,td{font-size:10px}
+th{font-size:9px}
+@media(max-width:620px){
+  .content-wrap{padding:18px 12px 24px}
+  .welcome-row h2{font-size:18px}
+  .page-heading h1{font-size:18px}
+  .page-heading p{font-size:12px}
+  .form-footer{align-items:flex-start}
+  .notes-panel,.summary-panel{min-height:0}
+  .notes-input{height:190px}
+  .kpi-label{font-size:8px}
+  .kpi-foot{font-size:9px}
+  .kpi>strong.kpi-topic{font-size:12px}
+  .question-card{padding:12px}
+  .option{font-size:12px;line-height:1.45}
+  .subject-row{grid-template-columns:1fr 1fr 1fr 24px;gap:4px}
+  .subject-row input,.subject-row select{padding:7px 4px;font-size:10px}
+  .session>p{font-size:9px}
+  .footer{font-size:7px}
+}
