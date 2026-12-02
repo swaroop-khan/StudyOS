@@ -4,6 +4,13 @@
 
 - **Live app:** [studyos-seven-lake.vercel.app](https://studyos-seven-lake.vercel.app)
 - **GitHub:** [swaroop-khan/StudyOS](https://github.com/swaroop-khan/StudyOS)
+- **Course:** Portfolio Building
+
+## 👥 Team members
+
+- [Vivan Srujan](https://github.com/Vivan-Srujan) (`Vivan-Srujan`)
+- [Venkat Sandeep](https://github.com/Venkat-Sandeep32) (`Venkat-Sandeep32`)
+- [Suman Das](https://github.com/sumandammm-rgb) (`sumandammm-rgb`)
 
 ## ✨ Features
 
@@ -64,6 +71,15 @@ vercel --prod
 ```
 
 The project uses Vite's `dist` output. `vercel.json` includes an SPA rewrite so direct page loads resolve to the app. Add any `VITE_GEMINI_API_KEY` environment variable in the Vercel project settings before deploying if you want Gemini available by default.
+
+## 📝 Build report
+
+StudyOS was developed as a Portfolio Building course project. The work included:
+
+1. **Product and interface:** planned the five study workflows, built the responsive React/Vite dashboard, and refined it into a readable light theme for desktop and mobile.
+2. **Learning tools:** implemented the concept explainer, notes summarizer, interactive question generator, personalized planner, and performance analyzer, with Gemini integration and curated Demo Mode examples.
+3. **Reliable study data:** removed seeded sample scores so analytics reflect completed user quizzes, added local history clearing, and replaced generic tree-traversal filler with a concrete explanation and traversal examples.
+4. **Release:** added Vercel SPA routing, documented setup and deployment, published the repository on GitHub, and deployed the production app to Vercel.
 
 ## Project structure
 
