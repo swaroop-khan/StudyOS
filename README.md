@@ -12,7 +12,7 @@
 - **Practice Question Generator:** generate 3, 5, or 8 interactive multiple-choice questions for a topic and review answers with explanations.
 - **Personalized Study Planner:** organize subjects by exam date and confidence, set daily study hours, and create a printable five-day schedule.
 - **Quiz Performance Analyzer:** track accuracy by topic, review quiz history, and get a targeted remediation plan.
-- **Demo Mode:** use the app without an API key. Sample quiz history is provided on first launch.
+- **Demo Mode:** use curated examples without an API key. Performance analytics start empty and include only quizzes you complete.
 - **Responsive light interface:** works across desktop, tablet, and mobile layouts.
 
 ## Run locally
@@ -51,7 +51,7 @@ This is a browser-based app: Vite `VITE_` variables and keys entered in the side
 
 ## 💾 Saved data
 
-Quiz history, the sidebar API key, and the Demo Mode preference are saved in browser `localStorage`. Quiz results completed in the Practice Question Generator are added to the Performance Analyzer. Resetting sample data restores the sample records while preserving practice results. Data is local to the browser and is not synced between devices.
+Quiz history, the sidebar API key, and the Demo Mode preference are saved in browser `localStorage`. Quiz results completed in the Practice Question Generator are added to the Performance Analyzer. Use **Clear quiz history** to remove saved quiz results from this browser. Data is local to the browser and is not synced between devices.
 
 ## 🚀 Deploy with Vercel
 

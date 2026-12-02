@@ -1,3 +1,96 @@
-import React,{useMemo,useState} from 'react';import {ResponsiveContainer,BarChart,Bar,XAxis,YAxis,CartesianGrid,Tooltip,Cell} from 'recharts';import {ChartNoAxesCombined,Sparkles,RotateCcw,TrendingUp,ClipboardCheck,ShieldCheck,TriangleAlert,ArrowUpRight} from 'lucide-react';import {askGemini,demos} from '../services/geminiService';import {Card,Heading,Button,Spinner,ErrorBanner,EmptyState} from './ui';
-export const SAMPLE_QUIZZES=[['Data Structures',4,5,5],['Operating Systems',3,5,9],['Database Systems',4,5,12],['Computer Networks',3,5,16],['Algorithms',5,5,22],['Operating Systems',2,5,26]].map(([topic,score,total,days],i)=>({id:`sample-${i}`,topic,score,total,date:new Date(Date.now()-days*86400000).toISOString(),source:'Sample'}));
-export default function PerformanceAnalyzer({history,onReset,apiKey,demo}){const[analysis,setAnalysis]=useState(null),[busy,setBusy]=useState(false),[error,setError]=useState('');const topics=useMemo(()=>Object.entries(history.reduce((a,x)=>{(a[x.topic]??=[]).push(x.score/x.total*100);return a},{})).map(([topic,values])=>({topic,accuracy:Math.round(values.reduce((a,b)=>a+b,0)/values.length)})),[history]);const overall=history.length?Math.round(history.reduce((a,x)=>a+x.score/x.total*100,0)/history.length):0;const strongest=[...topics].sort((a,b)=>b.accuracy-a.accuracy)[0],weakest=[...topics].sort((a,b)=>a.accuracy-b.accuracy)[0];const analyze=async()=>{setBusy(true);setError('');try{if(demo||!(apiKey||import.meta.env.VITE_GEMINI_API_KEY)){await new Promise(r=>setTimeout(r,800));setAnalysis(demos.diagnosis(history))}else setAnalysis(await askGemini(`Analyze quiz history and return a concise diagnosis and exactly 3 practical remediation steps. Quiz records: ${JSON.stringify(history)}`,'diagnosis',apiKey))}catch(e){setError(e.message)}finally{setBusy(false)}};return <><Heading eyebrow="SEE THE PATTERN" title="Quiz Performance Analyzer" description="Turn your practice history into a clear picture of what’s working." icon={ChartNoAxesCombined}/><div className="kpi-grid"><Card className="kpi"><span className="kpi-icon indigo"><TrendingUp size={17}/></span><span className="kpi-label">OVERALL ACCURACY</span><strong>{overall}%</strong><span className="kpi-foot">Across all recorded quizzes</span></Card><Card className="kpi"><span className="kpi-icon violet"><ClipboardCheck size={17}/></span><span className="kpi-label">QUIZZES TAKEN</span><strong>{history.length}</strong><span className="kpi-foot">Practice builds lasting recall</span></Card><Card className="kpi"><span className="kpi-icon emerald"><ShieldCheck size={17}/></span><span className="kpi-label">STRONGEST TOPIC</span><strong className="kpi-topic">{strongest?.topic||'—'}</strong><span className="kpi-foot">{strongest?`${strongest.accuracy}% average accuracy`:'Keep practicing to find out'}</span></Card><Card className="kpi"><span className="kpi-icon rose"><TriangleAlert size={17}/></span><span className="kpi-label">PRIORITY TOPIC</span><strong className="kpi-topic">{weakest?.topic||'—'}</strong><span className="kpi-foot">{weakest?`${weakest.accuracy}% · an opportunity to grow`:'Take a quiz to find your next focus'}</span></Card></div><div className="analytics-grid"><Card className="chart-card"><div className="section-title"><div><div className="eyebrow">TOPIC BREAKDOWN</div><h3>Average accuracy</h3></div><span className="chart-unit">% ACCURACY</span></div>{topics.length?<div className="chart-wrap"><ResponsiveContainer width="100%" height="100%"><BarChart data={topics} margin={{top:12,right:8,bottom:4,left:-16}}><CartesianGrid stroke="#e2e8f0" vertical={false}/><XAxis dataKey="topic" tick={{fill:'#475569',fontSize:10}} axisLine={false} tickLine={false} interval={0} angle={-18} textAnchor="end" height={52}/><YAxis domain={[0,100]} ticks={[0,25,50,75,100]} tick={{fill:'#64748b',fontSize:10}} axisLine={false} tickLine={false}/><Tooltip cursor={{fill:'#f1f5f9'}} contentStyle={{background:'#ffffff',border:'1px solid #cbd5e1',borderRadius:10,color:'#0f172a',fontSize:12}} formatter={v=>[`${v}%`,'Accuracy']}/><Bar dataKey="accuracy" radius={[5,5,0,0]} maxBarSize={42}>{topics.map((t,i)=><Cell key={i} fill={t.accuracy<60?'#e11d48':t.accuracy<80?'#d97706':'#059669'}/>)}</Bar></BarChart></ResponsiveContainer></div>:<EmptyState/>}<div className="chart-legend"><span><i className="dot rose-dot"/>Under 60%</span><span><i className="dot amber-dot"/>60–79%</span><span><i className="dot green-dot"/>80%+</span></div></Card><Card className="diagnosis-card"><div className="diagnosis-top"><span className="diagnosis-icon"><Sparkles size={18}/></span><span className="ai-tag">AI INSIGHT</span></div><div className="eyebrow">A SMARTER NEXT STEP</div><h3>Weakness diagnosis<br/>& action plan</h3><p>See where your understanding is getting stuck, and get a practical plan to move forward.</p><Button onClick={analyze} disabled={busy||!history.length}><Sparkles size={15}/>{busy?'Analyzing…':'Analyze my performance'}</Button>{analysis&&<div className="diagnosis-result"><b>{analysis.summary}</b>{analysis.steps.map((s,i)=><div className="action-step" key={i}><span>{i+1}</span><div><b>{s.title}</b><p>{s.detail}</p></div></div>)}</div>}</Card></div><ErrorBanner message={error}/><Card className="history-card"><div className="section-title"><div><div className="eyebrow">YOUR PRACTICE LOG</div><h3>Recent quiz history</h3></div><button onClick={onReset} className="text-button reset-button"><RotateCcw size={14}/> Reset sample data</button></div>{history.length?<div className="table-scroll"><table><thead><tr><th>TOPIC</th><th>DATE</th><th>RESULT</th><th>ACCURACY</th><th>SOURCE</th></tr></thead><tbody>{[...history].sort((a,b)=>new Date(b.date)-new Date(a.date)).map(h=><tr key={h.id}><td><div className="topic-cell"><span className="table-icon">{h.topic.slice(0,1)}</span><b>{h.topic}</b></div></td><td>{new Date(h.date).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}</td><td>{h.score} / {h.total} correct</td><td><span className={`accuracy-tag ${h.score/h.total>=.8?'high':h.score/h.total>=.6?'mid':'low'}`}>{Math.round(h.score/h.total*100)}%</span></td><td><span className="source-tag">{h.source==='Sample'?'SAMPLE':'PRACTICE'}</span></td></tr>)}</tbody></table></div>:<EmptyState title="No quizzes yet" text="Complete a practice quiz and your results will appear here."/>}<div className="history-foot"><span>{history.length} RECORDS · UPDATED LIVE</span><span>KEEP GOING <ArrowUpRight size={13}/></span></div></Card></>}
+import React, { useEffect, useMemo, useState } from 'react';
+import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Cell } from 'recharts';
+import { ChartNoAxesCombined, Sparkles, Trash2, TrendingUp, ClipboardCheck, ShieldCheck, TriangleAlert, ArrowUpRight } from 'lucide-react';
+import { askGemini, demos } from '../services/geminiService';
+import { Card, Heading, Button, ErrorBanner, EmptyState } from './ui';
+
+export default function PerformanceAnalyzer({ history, onClearHistory, apiKey, demo }) {
+  const [analysis, setAnalysis] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+
+  useEffect(() => setAnalysis(null), [history]);
+
+  const topics = useMemo(() => {
+    const grouped = history.reduce((result, quiz) => {
+      const entry = result[quiz.topic] ??= { score: 0, total: 0 };
+      entry.score += quiz.score;
+      entry.total += quiz.total;
+      return result;
+    }, {});
+    return Object.entries(grouped).map(([topic, totals]) => ({
+      topic,
+      accuracy: totals.total ? Math.round(totals.score / totals.total * 100) : 0,
+    }));
+  }, [history]);
+
+  const questionCount = history.reduce((sum, quiz) => sum + quiz.total, 0);
+  const overall = questionCount
+    ? Math.round(history.reduce((sum, quiz) => sum + quiz.score, 0) / questionCount * 100)
+    : null;
+  const strongest = [...topics].sort((a, b) => b.accuracy - a.accuracy)[0];
+  const weakest = [...topics].sort((a, b) => a.accuracy - b.accuracy)[0];
+
+  const analyze = async () => {
+    setBusy(true);
+    setError('');
+    try {
+      if (demo || !(apiKey || import.meta.env.VITE_GEMINI_API_KEY)) {
+        await new Promise(resolve => setTimeout(resolve, 800));
+        setAnalysis(demos.diagnosis(history));
+      } else {
+        setAnalysis(await askGemini(
+          `Analyze only these completed user quiz attempts. Return a concise diagnosis and exactly 3 practical remediation steps. Quiz records: ${JSON.stringify(history)}`,
+          'diagnosis', apiKey,
+        ));
+      }
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return <>
+    <Heading eyebrow="SEE THE PATTERN" title="Quiz Performance Analyzer" description="Your completed quizzes, summarized by topic." icon={ChartNoAxesCombined}/>
+    <div className="kpi-grid">
+      <Card className="kpi"><span className="kpi-icon indigo"><TrendingUp size={17}/></span><span className="kpi-label">OVERALL ACCURACY</span><strong>{overall === null ? '—' : `${overall}%`}</strong><span className="kpi-foot">{history.length ? `Across ${questionCount} answered questions` : 'Complete a quiz to start tracking'}</span></Card>
+      <Card className="kpi"><span className="kpi-icon violet"><ClipboardCheck size={17}/></span><span className="kpi-label">QUIZZES TAKEN</span><strong>{history.length}</strong><span className="kpi-foot">Only your completed practice quizzes</span></Card>
+      <Card className="kpi"><span className="kpi-icon emerald"><ShieldCheck size={17}/></span><span className="kpi-label">STRONGEST TOPIC</span><strong className="kpi-topic">{strongest?.topic || '—'}</strong><span className="kpi-foot">{strongest ? `${strongest.accuracy}% accuracy` : 'Take quizzes to see your strengths'}</span></Card>
+      <Card className="kpi"><span className="kpi-icon rose"><TriangleAlert size={17}/></span><span className="kpi-label">PRIORITY TOPIC</span><strong className="kpi-topic">{weakest?.topic || '—'}</strong><span className="kpi-foot">{weakest ? `${weakest.accuracy}% accuracy · room to improve` : 'Take quizzes to find a focus area'}</span></Card>
+    </div>
+
+    <div className="analytics-grid">
+      <Card className="chart-card">
+        <div className="section-title"><div><div className="eyebrow">TOPIC BREAKDOWN</div><h3>Average accuracy</h3></div><span className="chart-unit">% ACCURACY</span></div>
+        {topics.length ? <div className="chart-wrap"><ResponsiveContainer width="100%" height="100%"><BarChart data={topics} margin={{ top: 12, right: 8, bottom: 4, left: -16 }}>
+          <CartesianGrid stroke="#e2e8f0" vertical={false}/>
+          <XAxis dataKey="topic" tick={{ fill: '#475569', fontSize: 10 }} axisLine={false} tickLine={false} interval={0} angle={-18} textAnchor="end" height={52}/>
+          <YAxis domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} tick={{ fill: '#64748b', fontSize: 10 }} axisLine={false} tickLine={false}/>
+          <Tooltip cursor={{ fill: '#f1f5f9' }} contentStyle={{ background: '#fff', border: '1px solid #cbd5e1', borderRadius: 10, color: '#0f172a', fontSize: 12 }} formatter={value => [`${value}%`, 'Accuracy']}/>
+          <Bar dataKey="accuracy" radius={[5, 5, 0, 0]} maxBarSize={42}>{topics.map((topic, index) => <Cell key={index} fill={topic.accuracy < 60 ? '#e11d48' : topic.accuracy < 80 ? '#d97706' : '#059669'}/>)}</Bar>
+        </BarChart></ResponsiveContainer></div> : <EmptyState title="No quiz data yet" text="Finish a practice quiz and your real score will appear here. No sample scores are included."/>}
+        <div className="chart-legend"><span><i className="dot rose-dot"/>Under 60%</span><span><i className="dot amber-dot"/>60–79%</span><span><i className="dot green-dot"/>80%+</span></div>
+      </Card>
+
+      <Card className="diagnosis-card">
+        <div className="diagnosis-top"><span className="diagnosis-icon"><Sparkles size={18}/></span><span className="ai-tag">BASED ON YOUR QUIZZES</span></div>
+        <div className="eyebrow">A SMARTER NEXT STEP</div><h3>Weakness diagnosis<br/>&amp; action plan</h3>
+        <p>{history.length ? 'Find where your quiz answers show gaps and get a practical plan to improve.' : 'Complete a practice quiz first. Your recommendations will be based on your own results.'}</p>
+        <Button onClick={analyze} disabled={busy || !history.length}><Sparkles size={15}/>{busy ? 'Analyzing…' : 'Analyze my performance'}</Button>
+        {analysis && <div className="diagnosis-result"><b>{analysis.summary}</b>{analysis.steps.map((step, index) => <div className="action-step" key={index}><span>{index + 1}</span><div><b>{step.title}</b><p>{step.detail}</p></div></div>)}</div>}
+      </Card>
+    </div>
+    <ErrorBanner message={error}/>
+
+    <Card className="history-card">
+      <div className="section-title"><div><div className="eyebrow">YOUR PRACTICE LOG</div><h3>Recent quiz history</h3></div><button onClick={onClearHistory} disabled={!history.length} className="text-button reset-button"><Trash2 size={14}/> Clear quiz history</button></div>
+      {history.length ? <div className="table-scroll"><table><thead><tr><th>TOPIC</th><th>DATE</th><th>RESULT</th><th>ACCURACY</th></tr></thead><tbody>{[...history].sort((a, b) => new Date(b.date) - new Date(a.date)).map(quiz => <tr key={quiz.id}>
+        <td><div className="topic-cell"><span className="table-icon">{quiz.topic.slice(0, 1)}</span><b>{quiz.topic}</b></div></td>
+        <td>{new Date(quiz.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</td><td>{quiz.score} / {quiz.total} correct</td>
+        <td><span className={`accuracy-tag ${quiz.score / quiz.total >= .8 ? 'high' : quiz.score / quiz.total >= .6 ? 'mid' : 'low'}`}>{Math.round(quiz.score / quiz.total * 100)}%</span></td>
+      </tr>)}</tbody></table></div> : <EmptyState title="Your quiz history is empty" text="Complete a practice quiz to start building an analyzer from your own results."/>}
+      <div className="history-foot"><span>{history.length} USER QUIZZES · SAVED IN THIS BROWSER</span><span>KEEP GOING <ArrowUpRight size={13}/></span></div>
+    </Card>
+  </>;
+}
