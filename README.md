@@ -7,6 +7,10 @@
 - **Course:** Portfolio Building
 
 ## 👥 Team members
+<<<<<<< HEAD
+=======
+
+>>>>>>> 4e86565 (Add repository owner to team list)
 - [Swaroop Khan](https://github.com/swaroop-khan) (`swaroop-khan`)
 - [Vivan Srujan](https://github.com/Vivan-Srujan) (`Vivan-Srujan`)
 - [Venkat Sandeep](https://github.com/Venkat-Sandeep32) (`Venkat-Sandeep32`)
