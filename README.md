@@ -14,7 +14,7 @@
 - [Suman Das](https://github.com/sumandammm-rgb) (`sumandammm-rgb`)
 - [juztamm-sudo](https://github.com/juztamm-sudo) (`juztamm-sudo`)
 
-## ✨ Features
+## ⚙ Features
 
 - **AI Concept Explainer:** plain-language explanations, analogies, core rules, and step-by-step flows, with ELI5, exam revision, and deep-dive levels.
 - **Notes Summarizer:** paste notes or upload `.txt` / `.md` files, then create key takeaways, Cornell notes, or a revision cheat sheet.
