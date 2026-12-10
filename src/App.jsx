@@ -38,8 +38,13 @@ export default function App() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const setApiKey = value => {
-    setApiKeyState(value);
-    localStorage.setItem('ait-api-key', value);
+    const key = String(value)
+      .trim()
+      .replace(/^(?:export\s+)?VITE_GEMINI_API_KEY\s*=\s*/, '')
+      .replace(/^(['"])(.*)\1$/, '$2')
+      .trim();
+    setApiKeyState(key);
+    localStorage.setItem('ait-api-key', key);
   };
 
   const addQuiz = quiz => setHistory(current => {
@@ -68,7 +73,7 @@ export default function App() {
     <main className="main-area">
       <header className="topbar">
         <div className="topbar-left"><button className="mobile-menu" onClick={() => setMobileOpen(!mobileOpen)}><Menu size={19}/></button><div className="breadcrumb"><b>StudyOS</b><span>/</span>{active === 'performance' ? 'Performance' : active === 'questions' ? 'Practice Questions' : active === 'planner' ? 'Study Planner' : active === 'notes' ? 'Notes Summarizer' : 'Concept Explainer'}</div></div>
-        <div className="topbar-right"><div className="shortcut"><Command size={13}/> <span>STUDY MODE</span></div><span className="topbar-divider"/><span className="status-indicator"/><span className="status-text">{apiKey || import.meta.env.VITE_GEMINI_API_KEY ? 'GEMINI CONNECTED' : 'OFFLINE RESPONSES'}</span><div className="top-avatar">S</div></div>
+        <div className="topbar-right"><div className="shortcut"><Command size={13}/> <span>STUDY MODE</span></div><span className="topbar-divider"/><span className="status-indicator"/><span className="status-text">{apiKey || import.meta.env.VITE_GEMINI_API_KEY ? 'GEMINI KEY SET' : 'OFFLINE RESPONSES'}</span><div className="top-avatar">S</div></div>
       </header>
       <div className="content-wrap">
         <div className="welcome-row"><div><span className="date-line">AI ACADEMIC INTELLIGENCE TOOLKIT <span>✦</span></span><h2>{titles[active][0]} <em>{titles[active][1]}</em></h2></div><div className="today-pill"><span/> LEARNING SESSION</div></div>
