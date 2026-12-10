@@ -18,7 +18,7 @@ function makeSummary(text, format) {
   return selected.map(sentence => `• ${sentence}`).join('\n');
 }
 
-export default function NotesSummarizer({ apiKey, demo }) {
+export default function NotesSummarizer({ apiKey }) {
   const [notes, setNotes] = useState('');
   const [sampleIndex, setSampleIndex] = useState(0);
   const [format, setFormat] = useState('Key Bullet Takeaways');
@@ -48,7 +48,7 @@ export default function NotesSummarizer({ apiKey, demo }) {
     setError('');
     setDone(false);
     try {
-      if (demo || !(apiKey || import.meta.env.VITE_GEMINI_API_KEY)) {
+      if (!(apiKey || import.meta.env.VITE_GEMINI_API_KEY)) {
         await new Promise(resolve => setTimeout(resolve, 800));
         setSummary(makeSummary(notes, format));
       } else {

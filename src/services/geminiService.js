@@ -7,7 +7,7 @@ const models = (Type) => ({
 
 export async function askGemini(prompt, schema, apiKey) {
   const key = apiKey || import.meta.env.VITE_GEMINI_API_KEY;
-  if (!key) throw new Error('Add a Gemini API key in Settings, or switch on Demo Mode.');
+  if (!key) throw new Error('Add a Gemini API key in Settings to generate this response.');
   try {
     const { GoogleGenAI, Type } = await import('@google/genai');
     const ai = new GoogleGenAI({ apiKey: key });
@@ -16,14 +16,14 @@ export async function askGemini(prompt, schema, apiKey) {
     if (!parsed || typeof parsed !== 'object') throw new Error('The response was empty. Please try again.');
     return parsed;
   } catch (error) {
-    if (/429|rate|quota/i.test(error?.message || '')) throw new Error('Gemini is rate-limited right now. Try again shortly, or switch on Demo Mode in Settings.');
-    throw new Error(error?.message || 'Gemini could not complete this request. Please try again or use Demo Mode.');
+    if (/429|rate|quota/i.test(error?.message || '')) throw new Error('Gemini is rate-limited right now. Try again shortly.');
+    throw new Error(error?.message || 'Gemini could not complete this request. Please try again.');
   }
 }
 
 export async function summarizeWithGemini(notes, format, apiKey) {
   const key = apiKey || import.meta.env.VITE_GEMINI_API_KEY;
-  if (!key) throw new Error('Add a Gemini API key in Settings, or switch on Demo Mode.');
+  if (!key) throw new Error('Add a Gemini API key in Settings to generate this response.');
   try {
     const { GoogleGenAI } = await import('@google/genai');
     const ai = new GoogleGenAI({ apiKey: key });
@@ -31,14 +31,20 @@ export async function summarizeWithGemini(notes, format, apiKey) {
     if (!response.text?.trim()) throw new Error('The summary came back empty. Please try again.');
     return response.text.trim();
   } catch (error) {
-    if (/429|rate|quota/i.test(error?.message || '')) throw new Error('Gemini is rate-limited right now. Try again shortly, or switch on Demo Mode in Settings.');
-    throw new Error(error?.message || 'Gemini could not complete this request. Please try again or use Demo Mode.');
+    if (/429|rate|quota/i.test(error?.message || '')) throw new Error('Gemini is rate-limited right now. Try again shortly.');
+    throw new Error(error?.message || 'Gemini could not complete this request. Please try again.');
   }
 }
 
 export const demos = {
   concept: (topic) => {
     const t = topic.toLowerCase();
+    if (/graph|network theory/.test(t)) return {
+      simple: 'Graph theory studies relationships. A graph is made of vertices (also called nodes) connected by edges. Graphs can represent social connections, road maps, computer networks, and dependencies between tasks.',
+      analogy: 'Think of a map: each city is a vertex and each road is an edge. A road network can be one-way or two-way, and edges can carry weights such as distance or travel time.',
+      core: 'G = (V, E)\nV: set of vertices (nodes)\nE: set of edges (connections)\nDirected / undirected\nWeighted / unweighted\nDegree: number of edges incident to a vertex\nPath: sequence of connected vertices\nCycle: path that returns to its start',
+      steps: ['Identify the objects that become vertices', 'Identify which pairs are connected by edges', 'Decide whether edges have direction or weights', 'Choose a representation such as an adjacency list or matrix', 'Apply a graph algorithm such as BFS, DFS, or shortest path to answer the question'],
+    };
     if (/tree|travers/.test(t)) return {
       simple: 'Tree traversal means visiting every node in a tree exactly once. The traversal order determines when a node is processed relative to its children.',
       analogy: 'Imagine checking every room in a family home. You can check a room before its children’s rooms, between them, after them, or visit every room on one floor before going upstairs.',
@@ -63,7 +69,7 @@ export const demos = {
       core: 'Atomicity: all or nothing\nConsistency: rules remain valid\nIsolation: concurrent transactions do not interfere\nDurability: committed changes persist',
       steps: ['Begin a transaction', 'Apply its database changes as one unit', 'Check that constraints remain valid', 'Commit the transaction or roll it back', 'Keep committed changes durable']
     };
-    throw new Error('Demo Mode has curated explanations for Tree Traversal, Dijkstra’s Shortest Path, Backpropagation, and ACID Properties. For another topic, add a Gemini API key in Settings and turn off Demo Mode.');
+    throw new Error(`No offline explanation is available for “${topic}” yet. Add a Gemini API key in Settings to generate a topic-specific explanation.`);
   },
   questions: (topic, count) => ({ questions: Array.from({ length: count }, (_, i) => ({ question: [`What is the primary purpose of ${topic}?`, `Which action best supports correct use of ${topic}?`, `What should you do first when applying ${topic}?`, `Which statement about ${topic} is most accurate?`, `How can you check a result involving ${topic}?`, `Which scenario is the best fit for ${topic}?`, `What is a common advantage of ${topic}?`, `What is the best next step when using ${topic}?`][i], options: [`Apply its core rule to reach a valid result`, 'Skip verification to save time', 'Use the same approach for every problem', 'Ignore the information provided'], answer: 0, explanation: `${topic} works best when you apply its defining rule to the given information, then verify the result.` })) }),
   planner: (subjects) => ({ schedule: Array.from({ length: 5 }, (_, d) => ({ day: ['Monday','Tuesday','Wednesday','Thursday','Friday'][d], sessions: [0,1].map((n) => { const s = subjects[(d + n) % subjects.length]; return { time: n ? '2:00–3:00 PM' : '9:00–10:00 AM', subject: s.name, goal: `${n ? 'Practice problems and self-test' : 'Review core concepts'} · focus on ${s.confidence.toLowerCase()} areas`, break: '10 min reset' }; }) })) }),

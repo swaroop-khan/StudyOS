@@ -21,7 +21,7 @@
 - **Practice Question Generator:** generate 3, 5, or 8 interactive multiple-choice questions for a topic and review answers with explanations.
 - **Personalized Study Planner:** organize subjects by exam date and confidence, set daily study hours, and create a printable five-day schedule.
 - **Quiz Performance Analyzer:** track accuracy by topic, review quiz history, and get a targeted remediation plan.
-- **Demo Mode:** use curated examples without an API key. Performance analytics start empty and include only quizzes you complete.
+- **Offline responses:** curated examples are used automatically when no Gemini API key is configured. Performance analytics start empty and include only quizzes you complete.
 - **Responsive light interface:** works across desktop, tablet, and mobile layouts.
 
 ## Run locally
@@ -42,7 +42,7 @@ npm run preview
 
 ## 🔑 Gemini API configuration
 
-The app uses Google's `@google/genai` SDK with the `gemini-2.5-flash` model. Modules that call Gemini use structured JSON output where applicable. If no key is configured, or Demo Mode is on, the app uses local sample responses.
+The app uses Google's `@google/genai` SDK with the `gemini-2.5-flash` model. Modules that call Gemini use structured JSON output where applicable. If no key is configured, the app automatically uses local sample responses where available.
 
 You can configure a key in either of these ways:
 
@@ -54,13 +54,13 @@ You can configure a key in either of these ways:
 
    Restart the dev server after changing the file. For a deployed site, add `VITE_GEMINI_API_KEY` to the hosting provider's environment variables and redeploy so Vite can include it in the build.
 
-2. **In-app setting:** enter the key in the sidebar. The key is stored in that browser's `localStorage` and is used when Demo Mode is turned off.
+2. **In-app setting:** enter the key in the sidebar. The key is stored in that browser's `localStorage` and used for generated responses.
 
 This is a browser-based app: Vite `VITE_` variables and keys entered in the sidebar are available to the client. Use a key with appropriate restrictions and usage limits; do not commit real keys or `.env.local` files.
 
 ## 💾 Saved data
 
-Quiz history, the sidebar API key, and the Demo Mode preference are saved in browser `localStorage`. Quiz results completed in the Practice Question Generator are added to the Performance Analyzer. Use **Clear quiz history** to remove saved quiz results from this browser. Data is local to the browser and is not synced between devices.
+Quiz history and the sidebar API key are saved in browser `localStorage`. Quiz results completed in the Practice Question Generator are added to the Performance Analyzer. Use **Clear quiz history** to remove saved quiz results from this browser. Data is local to the browser and is not synced between devices.
 
 ## 🚀 Deploy with Vercel
 
@@ -79,7 +79,7 @@ The project uses Vite's `dist` output. `vercel.json` includes an SPA rewrite so 
 StudyOS was developed as a Portfolio Building course project. The work included:
 
 1. **Product and interface:** planned the five study workflows, built the responsive React/Vite dashboard, and refined it into a readable light theme for desktop and mobile.
-2. **Learning tools:** implemented the concept explainer, notes summarizer, interactive question generator, personalized planner, and performance analyzer, with Gemini integration and curated Demo Mode examples.
+2. **Learning tools:** implemented the concept explainer, notes summarizer, interactive question generator, personalized planner, and performance analyzer, with Gemini integration and automatic offline examples when no API key is set.
 3. **Reliable study data:** removed seeded sample scores so analytics reflect completed user quizzes, added local history clearing, and replaced generic tree-traversal filler with a concrete explanation and traversal examples.
 4. **Release:** added Vercel SPA routing, documented setup and deployment, published the repository on GitHub, and deployed the production app to Vercel.
 

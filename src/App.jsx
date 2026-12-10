@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { Menu, Command } from 'lucide-react';
 import Sidebar from './components/Sidebar';
 import ConceptExplainer from './components/ConceptExplainer';
@@ -34,7 +34,6 @@ function loadUserQuizzes() {
 export default function App() {
   const [active, setActive] = useState('concept');
   const [apiKey, setApiKeyState] = useState(() => localStorage.getItem('ait-api-key') || '');
-  const [demo, setDemo] = useState(() => localStorage.getItem('ait-demo') !== 'false');
   const [history, setHistory] = useState(loadUserQuizzes);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -42,8 +41,6 @@ export default function App() {
     setApiKeyState(value);
     localStorage.setItem('ait-api-key', value);
   };
-
-  useEffect(() => localStorage.setItem('ait-demo', String(demo)), [demo]);
 
   const addQuiz = quiz => setHistory(current => {
     if (current.some(item => item.id === quiz.id)) return current;
@@ -66,20 +63,20 @@ export default function App() {
   return <div className="app-shell">
     <div className={mobileOpen ? 'sidebar-overlay show' : 'sidebar-overlay'} onClick={() => setMobileOpen(false)}/>
     <div className={mobileOpen ? 'sidebar-wrap mobile-open' : 'sidebar-wrap'}>
-      <Sidebar active={active} onChange={go} apiKey={apiKey} setApiKey={setApiKey} demo={demo} setDemo={setDemo}/>
+      <Sidebar active={active} onChange={go} apiKey={apiKey} setApiKey={setApiKey}/>
     </div>
     <main className="main-area">
       <header className="topbar">
         <div className="topbar-left"><button className="mobile-menu" onClick={() => setMobileOpen(!mobileOpen)}><Menu size={19}/></button><div className="breadcrumb"><b>StudyOS</b><span>/</span>{active === 'performance' ? 'Performance' : active === 'questions' ? 'Practice Questions' : active === 'planner' ? 'Study Planner' : active === 'notes' ? 'Notes Summarizer' : 'Concept Explainer'}</div></div>
-        <div className="topbar-right"><div className="shortcut"><Command size={13}/> <span>STUDY MODE</span></div><span className="topbar-divider"/><span className="status-indicator"/><span className="status-text">{demo || !(apiKey || import.meta.env.VITE_GEMINI_API_KEY) ? 'DEMO READY' : 'GEMINI CONNECTED'}</span><div className="top-avatar">S</div></div>
+        <div className="topbar-right"><div className="shortcut"><Command size={13}/> <span>STUDY MODE</span></div><span className="topbar-divider"/><span className="status-indicator"/><span className="status-text">{apiKey || import.meta.env.VITE_GEMINI_API_KEY ? 'GEMINI CONNECTED' : 'OFFLINE RESPONSES'}</span><div className="top-avatar">S</div></div>
       </header>
       <div className="content-wrap">
         <div className="welcome-row"><div><span className="date-line">AI ACADEMIC INTELLIGENCE TOOLKIT <span>✦</span></span><h2>{titles[active][0]} <em>{titles[active][1]}</em></h2></div><div className="today-pill"><span/> LEARNING SESSION</div></div>
-        {active === 'concept' ? <ConceptExplainer apiKey={apiKey} demo={demo}/>
-          : active === 'notes' ? <NotesSummarizer apiKey={apiKey} demo={demo}/>
-          : active === 'questions' ? <QuestionGenerator apiKey={apiKey} demo={demo} onQuizComplete={addQuiz}/>
-          : active === 'planner' ? <StudyPlanner apiKey={apiKey} demo={demo}/>
-          : <PerformanceAnalyzer history={history} onClearHistory={clearHistory} apiKey={apiKey} demo={demo}/>}
+        {active === 'concept' ? <ConceptExplainer apiKey={apiKey}/>
+          : active === 'notes' ? <NotesSummarizer apiKey={apiKey}/>
+          : active === 'questions' ? <QuestionGenerator apiKey={apiKey} onQuizComplete={addQuiz}/>
+          : active === 'planner' ? <StudyPlanner apiKey={apiKey}/>
+          : <PerformanceAnalyzer history={history} onClearHistory={clearHistory} apiKey={apiKey}/>}
       </div>
       <footer className="footer"><span>STUDYOS <i>·</i> AI ACADEMIC INTELLIGENCE TOOLKIT</span><span>YOUR PROGRESS IS SAVED LOCALLY</span></footer>
     </main>

@@ -4,7 +4,7 @@ import { ChartNoAxesCombined, Sparkles, Trash2, TrendingUp, ClipboardCheck, Shie
 import { askGemini, demos } from '../services/geminiService';
 import { Card, Heading, Button, ErrorBanner, EmptyState } from './ui';
 
-export default function PerformanceAnalyzer({ history, onClearHistory, apiKey, demo }) {
+export default function PerformanceAnalyzer({ history, onClearHistory, apiKey }) {
   const [analysis, setAnalysis] = useState(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -35,7 +35,7 @@ export default function PerformanceAnalyzer({ history, onClearHistory, apiKey, d
     setBusy(true);
     setError('');
     try {
-      if (demo || !(apiKey || import.meta.env.VITE_GEMINI_API_KEY)) {
+      if (!(apiKey || import.meta.env.VITE_GEMINI_API_KEY)) {
         await new Promise(resolve => setTimeout(resolve, 800));
         setAnalysis(demos.diagnosis(history));
       } else {
