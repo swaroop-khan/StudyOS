@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Cell } from 'recharts';
+import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip } from 'recharts';
 import { ChartNoAxesCombined, Sparkles, Trash2, TrendingUp, ClipboardCheck, ShieldCheck, TriangleAlert, ArrowUpRight } from 'lucide-react';
 import { askGemini, demos } from '../services/geminiService';
 import { Card, Heading, Button, ErrorBanner, EmptyState } from './ui';
@@ -64,11 +64,11 @@ export default function PerformanceAnalyzer({ history, onClearHistory, apiKey, d
       <Card className="chart-card">
         <div className="section-title"><div><div className="eyebrow">TOPIC BREAKDOWN</div><h3>Average accuracy</h3></div><span className="chart-unit">% ACCURACY</span></div>
         {topics.length ? <div className="chart-wrap"><ResponsiveContainer width="100%" height="100%"><BarChart data={topics} margin={{ top: 12, right: 8, bottom: 4, left: -16 }}>
-          <CartesianGrid stroke="#e2e8f0" vertical={false}/>
-          <XAxis dataKey="topic" tick={{ fill: '#475569', fontSize: 10 }} axisLine={false} tickLine={false} interval={0} angle={-18} textAnchor="end" height={52}/>
-          <YAxis domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} tick={{ fill: '#64748b', fontSize: 10 }} axisLine={false} tickLine={false}/>
-          <Tooltip cursor={{ fill: '#f1f5f9' }} contentStyle={{ background: '#fff', border: '1px solid #cbd5e1', borderRadius: 10, color: '#0f172a', fontSize: 12 }} formatter={value => [`${value}%`, 'Accuracy']}/>
-          <Bar dataKey="accuracy" radius={[5, 5, 0, 0]} maxBarSize={42}>{topics.map((topic, index) => <Cell key={index} fill={topic.accuracy < 60 ? '#e11d48' : topic.accuracy < 80 ? '#d97706' : '#059669'}/>)}</Bar>
+          <CartesianGrid stroke="#9C9C9C" vertical={false}/>
+          <XAxis dataKey="topic" tick={{ fill: '#000000', fontSize: 10 }} axisLine={false} tickLine={false} interval={0} angle={-18} textAnchor="end" height={52}/>
+          <YAxis domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} tick={{ fill: '#9C9C9C', fontSize: 10 }} axisLine={false} tickLine={false}/>
+          <Tooltip cursor={{ fill: '#FFFFFF' }} contentStyle={{ background: '#FFFFFF', border: '1px solid #9C9C9C', borderRadius: 4, color: '#000000', fontSize: 12 }} formatter={value => [`${value}%`, 'Accuracy']}/>
+          <Bar dataKey="accuracy" fill="#000000" radius={[2, 2, 0, 0]} maxBarSize={42}/>
         </BarChart></ResponsiveContainer></div> : <EmptyState title="No quiz data yet" text="Finish a practice quiz and your real score will appear here. No sample scores are included."/>}
         <div className="chart-legend"><span><i className="dot rose-dot"/>Under 60%</span><span><i className="dot amber-dot"/>60–79%</span><span><i className="dot green-dot"/>80%+</span></div>
       </Card>

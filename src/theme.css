@@ -1,0 +1,113 @@
+:root {
+  --theme-black: #000000;
+  --theme-gray: #9C9C9C;
+  --theme-white: #FFFFFF;
+  color: var(--theme-black);
+  background: var(--theme-white);
+  font-family: 'Manrope', 'DM Sans', Arial, sans-serif;
+}
+
+body { background: var(--theme-white); color: var(--theme-black); }
+button, input, textarea, select { font-family: 'Manrope', 'DM Sans', Arial, sans-serif; }
+.app-shell, .main-area { background: var(--theme-white); color: var(--theme-black); }
+.sidebar { background: var(--theme-white); border-color: var(--theme-gray); box-shadow: none; }
+.brand, .sidebar-bottom, .user-card, .topbar, .welcome-row, .footer { border-color: var(--theme-gray); }
+.brand-mark { color: var(--theme-white); background: var(--theme-black); border-color: var(--theme-black); border-radius: 4px; }
+.brand strong, .user-card b, .breadcrumb b, .welcome-row h2, .page-heading h1,
+.section-title h3, .panel-top h3, .result-title h3, .quiz-heading h3,
+.question-card > h3, .plan-title h2, .day-header h3, .diagnosis-card h3,
+.action-step b, .empty-state h3 { color: var(--theme-black); }
+.brand span, .side-caption, .nav-item, .key-label, .demo-title, .breadcrumb,
+.shortcut, .status-text, .date-line, .page-heading p, .field-label, .inline-label,
+.result-title small, .result-card p, .flow-node p, .empty-state, .empty-state p,
+.word-count, .upload-row > span, .upload-button, .text-button, .summary-text,
+.summary-foot, .planner-actions > span, .session > p, .kpi-label, .kpi-foot,
+.chart-unit, .chart-legend, .diagnosis-card > p, .action-step p,
+th, td, .source-tag, .history-foot, .user-card span, .demo-sub { color: var(--theme-gray); }
+.side-caption, .date-line, .eyebrow, .field-label, .inline-label, .kpi-label,
+.chart-unit, th, .history-foot, .summary-foot { letter-spacing: 1px; }
+.nav-item { border-radius: 4px; }
+.nav-item:hover { color: var(--theme-black); background: #FFFFFF; }
+.nav-item.active { color: var(--theme-white); background: var(--theme-black); box-shadow: inset 3px 0 var(--theme-black); }
+.nav-item.active .nav-icon, .nav-item.active .nav-num { color: var(--theme-white); }
+.nav-icon, .nav-num { color: var(--theme-gray); }
+.demo-row, .today-pill, .choice, .upload-button, .button.secondary,
+.option-letter, .flow-node, .day-index, .question-number, .table-icon,
+.empty-icon, .code-block { color: var(--theme-black); background: var(--theme-white); border-color: var(--theme-gray); }
+.demo-row { border-radius: 4px; }
+.demo-title svg, .sidebar-note svg, .shortcut svg, .date-line span { color: var(--theme-black); }
+.today-pill span, .status-indicator, .user-card .online { background: var(--theme-black); }
+.toggle.on { background: var(--theme-black); }
+.toggle { background: var(--theme-gray); }
+.avatar, .top-avatar { color: var(--theme-white); background: var(--theme-black); border-radius: 4px; }
+.main-area, .topbar, .footer { background: var(--theme-white); }
+.card { background: var(--theme-white); border: 1px solid var(--theme-gray); border-radius: 4px; box-shadow: 0 2px 5px #0000000D; }
+.heading-icon, .result-icon.indigo, .result-icon.amber, .result-icon.violet,
+.kpi-icon.indigo, .kpi-icon.violet, .kpi-icon.emerald, .kpi-icon.rose,
+.chip, .diagnosis-icon, .ai-tag, .action-step > span {
+  color: var(--theme-black); background: var(--theme-white); border-color: var(--theme-gray);
+}
+.eyebrow, .heading-icon, .result-icon, .kpi-icon, .diagnosis-icon,
+.ai-tag, .chip, .flow-node > span, .day-index, .session-time,
+.question-number, .table-icon, .action-step > span, .text-button:hover { color: var(--theme-black); }
+.text-input, .notes-input, .key-row input, .format-select select,
+.subject-row input, .subject-row select {
+  color: var(--theme-black); background: var(--theme-white); border-color: var(--theme-gray); border-radius: 4px;
+}
+.text-input::placeholder, .notes-input::placeholder { color: var(--theme-gray); }
+.text-input:focus, .notes-input:focus, .key-row input:focus,
+.subject-row input:focus, .format-select select:focus { border-color: var(--theme-black); box-shadow: 0 0 0 2px #0000001A; outline-color: var(--theme-black); }
+.button.primary { color: var(--theme-white); background: var(--theme-black); border-color: var(--theme-black); border-radius: 4px; box-shadow: none; }
+.button.primary:hover { color: var(--theme-black); background: #9C9C9C; border-color: var(--theme-black); }
+.button.secondary { border-color: var(--theme-gray); border-radius: 4px; }
+.choice.selected { color: var(--theme-white); background: var(--theme-black); border-color: var(--theme-black); }
+.choice:hover, .text-chip:hover, .text-button:hover { color: var(--theme-black); }
+.text-chip { color: var(--theme-gray); }
+.spin { color: var(--theme-black); }
+.error-banner { color: var(--theme-black); background: var(--theme-white); border-color: var(--theme-gray); }
+.result-icon.indigo, .kpi-icon.indigo, .kpi-icon.violet, .kpi-icon.emerald,
+.kpi-icon.rose, .result-icon.amber, .result-icon.violet { border: 1px solid var(--theme-gray); }
+.code-block { color: var(--theme-black); border: 1px solid var(--theme-gray); }
+.chip, .ai-tag { border-radius: 3px; }
+.flow-node { border-radius: 4px; }
+.flow-node > span { color: var(--theme-black); }
+.empty-icon { border: 1px solid var(--theme-gray); }
+.reduction, .reduction b, .reduction-icon { color: var(--theme-black); background: var(--theme-white); border-color: var(--theme-gray); }
+.score-card { color: var(--theme-black); background: var(--theme-white); border-color: var(--theme-black); }
+.score-icon { color: var(--theme-white); background: var(--theme-black); }
+.score-main > span, .score-main strong, .score-main i, .score-result b,
+.score-result span, .saved-label, .answered { color: var(--theme-black); }
+.question-number { color: var(--theme-black); background: var(--theme-white); border-color: var(--theme-gray); }
+.option { color: var(--theme-black); background: var(--theme-white); border-color: var(--theme-gray); border-radius: 4px; }
+.option:hover:not(:disabled) { color: var(--theme-white); background: var(--theme-black); border-color: var(--theme-black); }
+.option.correct { color: var(--theme-white); background: var(--theme-black); border-color: var(--theme-black); }
+.option.correct .option-letter { color: var(--theme-black); background: var(--theme-white); }
+.option.correct svg { color: var(--theme-white); }
+.option.wrong { color: var(--theme-black); background: #9C9C9C; border-color: var(--theme-black); }
+.option.wrong .option-letter { color: var(--theme-white); background: var(--theme-black); }
+.explanation, .explanation.bad { color: var(--theme-black); background: var(--theme-white); border-color: var(--theme-black); }
+.explanation b, .explanation.bad b { color: var(--theme-black); }
+.subject-header, .subject-row, .day-header, .session, .planner-actions,
+.diagnosis-result, th, td, .history-foot { border-color: var(--theme-gray); }
+.hours-row strong, .kpi > strong, .kpi > strong.kpi-topic,
+.session > b, .topic-cell, .table-icon { color: var(--theme-black); }
+.hours-row input { accent-color: var(--theme-black); }
+.session-time, .break-label { color: var(--theme-black); }
+.diagnosis-card { background: var(--theme-white); }
+.action-step > span { color: var(--theme-white); background: var(--theme-black); }
+.table-icon { background: var(--theme-white); border-color: var(--theme-gray); }
+.accuracy-tag.high { color: var(--theme-white); background: var(--theme-black); }
+.accuracy-tag.mid { color: var(--theme-black); background: #9C9C9C; }
+.accuracy-tag.low { color: var(--theme-black); background: var(--theme-white); border: 1px solid var(--theme-black); }
+.rose-dot, .amber-dot, .green-dot, .dot { background: var(--theme-black); }
+.amber-dot { background: var(--theme-gray); }
+.green-dot { background: var(--theme-white); border: 1px solid var(--theme-black); }
+.history-foot span:last-child { color: var(--theme-black); }
+.sidebar-overlay.show { background: #00000066; }
+.mobile-menu { color: var(--theme-black); background: var(--theme-white); border-color: var(--theme-gray); }
+::selection { color: var(--theme-white); background: var(--theme-black); }
+
+@media print {
+  .card, .day-card { box-shadow: none; border-color: var(--theme-gray); }
+  .day-header h3, .session > b, .session > p, .session-time, .break-label, .eyebrow { color: var(--theme-black); }
+}
